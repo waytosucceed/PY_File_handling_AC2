@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges</title>
+    <link rel="stylesheet" href="styles1.css">
+    <!-- Optional: Font Awesome for Eye Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        main {
+            width: 90%;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 80%;
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 35px;
+            color: #ffffff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #ff0000;
+        }
+
+        .eye-icon {
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 10px;
+            color: #333;
+            display: none;
+            /* Hidden initially */
+        }
+
+        .eye-icon:hover {
+            color: #007BFF;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+        Challenges
+         👉🏽
+        <a href="https://github.com/WayToSucceed-Coding/File-Handling-Challenge-Activity-Template.git" target="_blank"
+            class="button">Open Template</a>
+    </p>
+
+    <main>
+        <section id="activity1">
+            <h2>Challenge Activity: Student Report Generator
+
+            </h2>
+            <p style="font-size: 1.4rem; line-height: 2.5rem;">
+                Build a Student Report Generator that:
+
+
+            <ul style="font-size: 1.4rem;">
+                <li>Reads student data from students.txt.</li>
+                <li>Each line contains a student’s name followed by their marks (comma-separated).</li>
+                <li>Calculates the average marks for each student.</li>
+                <li>Creates a single file named results.txt.</li>
+                <li>Write each student’s name and their average marks on a new line in results.txt.</li>
+            </ul>
+            </p>
+
+            <div style="display: flex;">
+                <!-- <div style="width: 50%;">
+                    <button class="show-answer-btn" id="show-answer-btn2">Show Code</button>
+                    <img src="./images/Image_27.png" class="answer-img" id="answer-img2" alt="Student selection example"
+                        style="width: 50%; display: none;">
+                </div> -->
+                <!-- <div style="width: 50%;">
+                    <button class="show-answer-btn" id="show-answer-btn1">Output</button>
+                   // Eye icon to be shown only after Output is visible
+                    <i class="fas fa-eye eye-icon" id="eyeIcon" title="View Image"></i>
+                    <img src="./images/Image_41.gif" class="answer-img" id="answer-img1" alt="Student selection example"
+                        style="width: 100%; display: none;">
+                </div> -->
+            </div>
+
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 1: Download the Template
+                </b>
+                <br>Download the Challenge Activity template and open it in Visual Studio Code (VSC).
+<br>The template contains:
+<ul>
+    <li>students.txt (with student names and marks)</li>
+    <li>main.py (blank Python file where you will write your code)</li>
+</ul>
+
+            
+            </div>
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 2: Read All Lines from File
+
+                </b> <br>
+                Open main.py and write the following steps:
+            <ul>
+                <li>Use a <b>with open("students.txt", "r") as file:</b> block.</li>
+                <li>Inside the block, call <b>file.readlines()</b> and store the result in a variable named <b>lines</b>.</li>
+            </ul>
+
+            <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_46.png" alt="">
+            </div>
+
+            </p>
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 3: Create Results List
+                </b> <br>
+                Create an empty list named <b>results</b>.
+            
+            <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_47.png" alt="">
+            </div>
+            </p>
+
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 4: Loop Through Each Line
+                </b>
+                <br>Use for line in lines: to go through each line:
+                <br>Inside the for loop:
+                <ul>
+                    <li>Use <b>line.strip().split(",")</b> to split the line by commas and remove the trailing space. Store the result in a variable named <b>parts</b>.</li>
+                    <li>Store the first element of <b>parts</b> in a variable named <b>name</b>.</li>
+                    <li>Store the remaining elements of <b>parts</b> in a variable named <b>marks</b>.</li>
+                </ul>
+            <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_48.png" alt="">
+            </div>
+
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 5: Convert Marks to Integers
+                </b>
+                <br>Loop through marks using <b>for i in range(len(marks)):</b> 
+                <br>Inside the loop:
+                <ul>
+                    <li>Convert each mark into an integer using <b>marks[i] = int(marks[i])</b></li>
+                </ul>
+            <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_49.png" alt="">
+            </div>
+
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 6: Calculate Average
+                </b>
+                <br>Use <b>sum(marks) / len(marks)</b> to calculate the average. Store the result in a variable named <b>average</b>.
+            <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_50.png" alt="">
+            </div>
+
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 7: Format Result Line
+                </b>
+                <br>Create a formatted string: <b>"{name} - {average:.2f}\n"</b>. Append this string to the <b>results</b> list.
+            <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_51.png" alt="">
+            </div>
+
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 8: Write Results to File
+                </b>
+                <br>Outside the for line in lines: loop use a <b>with open("results.txt", "w") as file:</b> block.
+<br>Inside the block, call <b>file.writelines(results)</b>.
+            <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_52.png" alt="">
+            </div>
+
+            </p>
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 9: Print Success Message
+                </b>
+                <br>Print the message:
+<br>"Results have been written to results.txt successfully."
+
+            <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_53.png" alt="">
+            </div>
+
+            </p>
+            
+
+
+            <br><br>
+        </section>
+    </main>
+
+    <button class="goback" onclick="window.location.href='index.html'">Go Back</button>
+    <br>
+
+    <!-- Modal HTML -->
+    <div id="imageModal" class="modal">
+        <span class="close" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get elements safely
+            const showCodeBtn = document.getElementById('show-answer-btn2');
+            const codeImg = document.getElementById('answer-img2');
+
+            const showOutputBtn = document.getElementById('show-answer-btn1');
+            const outputImg = document.getElementById('answer-img1');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeModal = document.getElementById('closeModal');
+
+            // Initialize display state
+            if (codeImg) codeImg.style.display = 'none';
+            if (outputImg) outputImg.style.display = 'none';
+            if (eyeIcon) eyeIcon.style.display = 'none';
+
+            // Show/Hide Code
+            if (showCodeBtn && codeImg) {
+                showCodeBtn.addEventListener('click', function () {
+                    if (codeImg.style.display === 'none' || codeImg.style.display === '') {
+                        codeImg.style.display = 'block';
+                        this.textContent = 'Hide Code';
+                    } else {
+                        codeImg.style.display = 'none';
+                        this.textContent = 'Show Code';
+                    }
+                });
+            }
+
+            // Show/Hide Output
+            if (showOutputBtn && outputImg && eyeIcon) {
+                showOutputBtn.addEventListener('click', function () {
+                    if (outputImg.style.display === 'none' || outputImg.style.display === '') {
+                        outputImg.style.display = 'block';
+                        eyeIcon.style.display = 'inline';
+                        this.textContent = 'Hide Output';
+                    } else {
+                        outputImg.style.display = 'none';
+                        eyeIcon.style.display = 'none';
+                        this.textContent = 'Output';
+                    }
+                });
+            }
+
+            // Eye Icon -> Show Modal
+            if (eyeIcon && modal && modalImg) {
+                eyeIcon.addEventListener('click', function () {
+                    modal.style.display = 'block';
+                    modalImg.src = './images/Image_41.gif'; // Update path if dynamic
+                });
+            }
+
+            // Close Modal Button
+            if (closeModal && modal) {
+                closeModal.addEventListener('click', function () {
+                    modal.style.display = 'none';
+                });
+            }
+
+            // Click outside modal to close
+            if (modal) {
+                window.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>
